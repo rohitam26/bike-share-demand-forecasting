@@ -1,0 +1,4 @@
+weather_situation,number_of_days,average_daily_demand,minimum_daily_demand,maximum_daily_demand,weather_description
+1,17,7298.117647058823,5424,8156,Clear / Partly Cloudy
+2,10,6345.0,3510,7852,Mist / Cloudy
+3,1,4639.0,4639,4639,Light Rain / Snow

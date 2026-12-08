@@ -1,0 +1,16 @@
+feature,feature_value,shap_contribution,impact
+lag_1,123.0,-38.77726133774742,Decreases demand
+lag_168,32.0,-24.27044318891034,Decreases demand
+hour_cos,1.0,-16.684970831115905,Decreases demand
+lag_336,26.0,-16.046637408663177,Decreases demand
+hour_sin,0.0,-8.838907360995735,Decreases demand
+rolling_mean_6,226.0,-5.523111943171675,Decreases demand
+lag_24,99.0,-3.316503893925546,Decreases demand
+day_of_week,0.0,-3.2896725378850693,Decreases demand
+rolling_mean_168,289.6845238095238,-2.304662394135651,Decreases demand
+hour,0.0,1.1609703111233578,Increases demand
+rolling_std_24,192.33483409356026,0.9368733759865421,Increases demand
+rolling_mean_24,242.08333333333334,0.7633877289460762,Increases demand
+rolling_std_6,149.36532395438988,0.41386601118614724,Increases demand
+lag_48,168.0,-0.38354358259043375,Decreases demand
+rolling_std_168,230.6798112707648,0.003445612119721226,Increases demand

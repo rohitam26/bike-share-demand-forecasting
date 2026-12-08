@@ -1,0 +1,24 @@
+{
+    "model": "LGBMRegressor",
+    "validation_observations": 672,
+    "number_of_features": 15,
+    "features": [
+        "hour",
+        "day_of_week",
+        "hour_sin",
+        "hour_cos",
+        "lag_1",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "lag_336",
+        "rolling_mean_6",
+        "rolling_std_6",
+        "rolling_mean_24",
+        "rolling_std_24",
+        "rolling_mean_168",
+        "rolling_std_168"
+    ],
+    "MAE": 33.83,
+    "RMSE": 53.74
+}

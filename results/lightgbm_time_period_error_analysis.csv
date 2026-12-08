@@ -1,0 +1,6 @@
+time_period,observations,mean_error,MAE,maximum_absolute_error
+Evening (16-19),112,-20.3,102.02,402.59
+Late night (20-23),112,-34.16,52.46,223.87
+Midday (10-15),168,0.53,68.56,287.56
+Morning (06-09),112,-13.64,57.68,558.3
+Night (00-05),168,-5.09,12.47,145.33

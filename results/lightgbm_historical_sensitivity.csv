@@ -1,0 +1,4 @@
+Scenario,Average_Prediction,Average_Absolute_Change
+Historical features -10%,270.18324433969576,29.04363414307255
+Original,298.43960786056584,0.0
+Historical features +10%,323.68459785997175,27.46810513580192

@@ -1,0 +1,8 @@
+
+streamlit
+pandas
+numpy
+lightgbm
+joblib
+plotly
+shap

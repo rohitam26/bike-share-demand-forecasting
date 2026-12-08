@@ -1,0 +1,6 @@
+Analysis,Result file,Key finding
+Weekly performance,lightgbm_weekly_performance.csv,Week 2 performed best; Week 1 performed worst.
+Demand-level performance,lightgbm_demand_level_performance.csv,Low demand had the lowest MAE; high demand had the highest MAE.
+Hourly error analysis,lightgbm_hourly_error_analysis.csv,04:00 had the lowest hourly MAE; 17:00 had the highest.
+Time-period error analysis,lightgbm_time_period_error_analysis.csv,Night had the lowest period MAE; evening had the highest.
+Historical feature sensitivity,lightgbm_historical_sensitivity.csv,Predictions changed when historical features were perturbed by 10%.

@@ -1,0 +1,4 @@
+demand_level,observations,mean_actual_demand,mean_predicted_demand,mean_error,MAE,RMSE
+Low,225,47.45,74.47,-27.02,30.44,71.34
+Medium,223,245.19,280.52,-35.33,60.63,93.54
+High,224,566.09,541.25,24.83,75.92,101.15

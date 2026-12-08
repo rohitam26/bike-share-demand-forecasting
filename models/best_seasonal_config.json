@@ -1,0 +1,10 @@
+{
+    "model": "Seasonal Average",
+    "reference_weeks": 2,
+    "reference_lags_hours": [
+        168,
+        336
+    ],
+    "validation_mae": 53.14,
+    "validation_rmse": 94.62
+}
