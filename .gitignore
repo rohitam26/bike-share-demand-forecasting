@@ -4,5 +4,10 @@ __pycache__/
 .venv/
 venv/
 data/planner.db
+data/planner.db-journal
 .DS_Store
 Thumbs.db
+.env
+.pytest_cache/
+.ruff_cache/
+*.log
