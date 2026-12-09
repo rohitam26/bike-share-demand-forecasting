@@ -51,6 +51,7 @@ Matches row `0` of `explainability/shap_values.npy` (`2012-09-03 00:00:00`, `act
 ### 2. Precomputed October Holdout Explanations (672 Hours)
 - [`results/october_lightgbm_full_shap_values.csv`](../results/october_lightgbm_full_shap_values.csv): Per-hour SHAP matrix (`672 × 16` including `timestamp`).
 - [`results/october_lightgbm_explanations.csv`](../results/october_lightgbm_explanations.csv): Structured metadata per holdout hour (`actual_cnt`, `predicted_cnt`, `error`, `shap_base_value = 179.574788`, plus top 3 positive and top 3 negative drivers).
+- `reconstruct_october_holdout_features()` recovers the exact 15 input values for any selected October holdout hour from strictly pre-midnight history, and the **Explainable AI** page renders a cumulative SHAP waterfall (`Base Value -> Drivers -> Prediction`) plus a 672-hour `lag_1` SHAP dependence plot.
 
 ### 3. Live TreeSHAP & Plain-English Translation (`planner_services.py`)
 When a user inspects a live forecast hour on the **Explainable AI** page:

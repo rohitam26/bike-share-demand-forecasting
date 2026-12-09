@@ -19,7 +19,8 @@ flowchart TB
 
     subgraph Services["Application Utility Layer (application/utils/)"]
         FC["forecasting.py\nload_forecasting_engine()\ngenerate_historical_features()\nforecast_next_hours()"]
-        PS["planner_services.py\nMulti-model inference\nWeather scenario overlay\nSQLite CRUD + Live TreeSHAP"]
+        PS["planner_services.py\nMulti-model inference & Hybrid\nCalibrated intervals, SQLite & XAI"]
+        EV["evaluation.py\nLeakage-safe regime benchmarks\nInterval calibration & anomalies"]
         UI["ui_theme.py\nSaaS CSS, KPI/Insight cards\napply_saas_chart_style()"]
     end
 

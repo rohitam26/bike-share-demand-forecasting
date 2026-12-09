@@ -74,6 +74,15 @@ Start the application from the repository root:
 streamlit run application/app.py
 ```
 
+### Running Automated Tests
+
+Install development/test dependencies and run the `pytest` suite (which uses an isolated temporary SQLite path via `BIKESHARE_DB_PATH` so `data/planner.db` is never modified):
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
 - **Local SQLite Database:** On first launch, `init_planner_db()` automatically creates `data/planner.db` (ignored by `.gitignore`).
 - **Port Conflict:** Run `streamlit run application/app.py --server.port 8502` if port `8501` is already in use.
 - **SHAP Fallback:** If `shap.TreeExplainer` raises an exception in restricted environments, `compute_live_shap_explanation()` automatically switches to LightGBM's native `pred_contrib=True` TreeSHAP computation.
