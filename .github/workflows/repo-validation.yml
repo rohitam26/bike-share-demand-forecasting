@@ -1,0 +1,79 @@
+name: Repository Validation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile \
+            application/app.py \
+            application/utils/forecasting.py \
+            application/utils/planner_services.py \
+            application/utils/ui_theme.py
+
+      - name: Validate JSON configurations
+        run: |
+          python -c "
+          import glob, json
+          for path in sorted(glob.glob('models/*.json')):
+              with open(path, 'r', encoding='utf-8') as f:
+                  json.load(f)
+              print(f'Valid JSON: {path}')
+          "
+
+      - name: Validate CSV structure
+        run: |
+          python -c "
+          import csv, glob
+          patterns = ['data/*.csv', 'predictions/*.csv', 'results/*.csv', 'explainability/*.csv']
+          files = sorted(p for pat in patterns for p in glob.glob(pat))
+          assert files, 'No CSV files found'
+          for path in files:
+              with open(path, 'r', encoding='utf-8', newline='') as f:
+                  reader = csv.reader(f)
+                  header = next(reader, None)
+                  assert header and len(header) > 1, f'Invalid header in {path}'
+                  width = len(header)
+                  rows = 0
+                  for idx, row in enumerate(reader, start=2):
+                      assert len(row) == width, f'Column mismatch in {path} line {idx}'
+                      rows += 1
+                  assert rows > 0, f'No data rows in {path}'
+              print(f'Valid CSV ({rows} rows, {width} cols): {path}')
+          "
+
+      - name: Validate Markdown links and hygiene
+        run: |
+          python -c "
+          import os, re
+          assert not os.path.exists('data/planner.db'), 'Local SQLite database must not be tracked'
+          md_files = ['README.md', 'CONTRIBUTING.md'] + [
+              os.path.join('docs', f) for f in sorted(os.listdir('docs')) if f.endswith('.md')
+          ]
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          for md in md_files:
+              text = open(md, 'r', encoding='utf-8').read()
+              base = os.path.dirname(md) or '.'
+              for target in link_re.findall(text):
+                  if target.startswith(('http://', 'https://', 'mailto:')):
+                      continue
+                  resolved = os.path.normpath(os.path.join(base, target))
+                  assert os.path.exists(resolved), f'Broken link in {md}: {target} -> {resolved}'
+              print(f'Valid Markdown links: {md}')
+          "
