@@ -293,8 +293,9 @@ bike-share-demand-forecasting/
 │   ├── .streamlit/config.toml   # App-local Streamlit config mirror
 │   ├── app.py                   # 6-page Streamlit dashboard entrypoint
 │   └── utils/
+│       ├── evaluation.py        # Leakage-safe regime benchmarks & anomaly detection
 │       ├── forecasting.py       # 15F feature builder & recursive LightGBM inference
-│       ├── planner_services.py  # Multi-model inference, SQLite ledger, SHAP helpers
+│       ├── planner_services.py  # Multi-model inference, intervals, SQLite & SHAP
 │       └── ui_theme.py          # Enterprise SaaS CSS, KPI cards & Plotly theme
 ├── assets/
 │   └── screenshots/             # Genuine screenshots of all 6 dashboard pages
@@ -305,10 +306,12 @@ bike-share-demand-forecasting/
 ├── models/                      # Pretrained LightGBM models, configs & Git LFS SARIMA
 ├── predictions/                 # October 2012 holdout forecast CSVs (672 rows each)
 ├── results/                     # Holdout comparison, tuning, weather & robustness CSVs
+├── tests/                       # Pytest suite (forecasting, services, evaluation, AppTest)
 ├── .gitattributes               # Git LFS tracking rule for models/best_sarima_model.pkl
 ├── .gitignore                   # Excludes .venv/, __pycache__/, data/planner.db, *.zip
 ├── CONTRIBUTING.md              # Contribution workflow and repository standards
 ├── README.md                    # Project overview and complete documentation index
+├── requirements-dev.txt         # Runtime requirements + pytest for local/CI testing
 └── requirements.txt             # Core Python dependencies
 ```
 
@@ -341,6 +344,13 @@ Launch the Streamlit dashboard from the repository root:
 
 ```bash
 streamlit run application/app.py
+```
+
+Run the automated test suite (`pytest`):
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
 ```
 
 ### Quick Usage Walkthrough

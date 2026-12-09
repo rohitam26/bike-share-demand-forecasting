@@ -18,14 +18,25 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies and test tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
 
       - name: Validate Python syntax
         run: |
           python -m py_compile \
             application/app.py \
+            application/utils/evaluation.py \
             application/utils/forecasting.py \
             application/utils/planner_services.py \
             application/utils/ui_theme.py
+
+      - name: Run automated pytest suite
+        run: |
+          pytest -v
 
       - name: Validate JSON configurations
         run: |

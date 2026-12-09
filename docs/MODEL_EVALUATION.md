@@ -104,3 +104,26 @@ Cross-referencing [`results/lightgbm_extreme_forecast_errors.csv`](../results/li
 | Historical features `+10%` | 323.68 | 27.47 |
 
 A `±10%` shift in historical lag/rolling inputs moves average predictions proportionally by roughly `±9%` (`-28.26` / `+25.24`), demonstrating smooth, monotonic sensitivity without erratic instability.
+
+---
+
+## Out-of-Sample Interval Calibration & Experimental Ensemble (`application/utils/evaluation.py`)
+
+### 1. Prediction Interval Calibration (September Validation -> October Holdout)
+Evaluated across **22 rolling 168-hour origins** in October 2012 (`3,696` total hours):
+- **Fixed 1-Step Validation Band (`±1.96 × 53.74`):** Achieves **82.8%** empirical coverage (under-covers multi-step recursive uncertainty).
+- **Calibrated Horizon-Day Band (`q95(|error|)` from 22 September 168h rollouts):** Achieves **95.6%** out-of-sample coverage (`222.80` on Day 1 down to `183.90` on Day 7). Both options are selectable in the UI with explicit empirical coverage labels.
+
+### 2. Experimental Hybrid Ensemble (`0.65 × Best LightGBM + 0.35 × Seasonal Average`)
+Weight `0.65` was selected on September 2012 validation (`MAE 52.51`, `RMSE 88.29`) and evaluated separately under two strictly distinct October holdout regimes:
+
+| Regime | Model | MAE | RMSE | R² Score |
+|---|---|---:|---:|---:|
+| **Regime A: 24h Daily-Origin** | Best LightGBM (15F) | 55.62 | 89.54 | 0.8590 |
+| **Regime A: 24h Daily-Origin** | Seasonal Average (2-Week) | 55.61 | 95.34 | 0.8402 |
+| **Regime A: 24h Daily-Origin** | **Hybrid 0.65/0.35 (Experimental)** | **52.68** | **87.71** | **0.8647** |
+| **Regime B: 672h Continuous Rollout** | Best LightGBM (15F) | 53.15 | 85.98 | 0.8700 |
+| **Regime B: 672h Continuous Rollout** | Seasonal Average (2-Week) | 50.78 | 91.09 | 0.8541 |
+| **Regime B: 672h Continuous Rollout** | **Hybrid 0.65/0.35 (Experimental)** | **46.63** | **81.34** | **0.8837** |
+
+> Metrics across Regime A (daily midnight reset to ground truth) and Regime B (continuous 4-week rollout without resets) measure different forecasting tasks and must not be compared directly.
